@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Med | Patient Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <input type="hidden" id="dashType" value="patient">
+
+    <header>
+        <h1 style="font-family: 'Orbitron' !important;">MY HEALTH PORTAL</h1>
+        <h2 id="welcomeName" style="font-family: 'Orbitron' !important;">Welcome</h2>
+    </header>
+
+    <nav>
+        <span style="color: white; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 1px;">PATIENT CARE UNIT</span>
+    </nav>
+
+    <div class="container" style="justify-content: flex-start; padding-top: 60px;">
+        <div class="card">
+            <h3 style="font-family: 'Montserrat' !important;">My Appointments & Billing</h3>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="font-family: 'Montserrat' !important;">Date</th>
+                            <th style="font-family: 'Montserrat' !important;">Doctor</th>
+                            <th style="font-family: 'Montserrat' !important;">Contact</th>
+                            <th style="font-family: 'Montserrat' !important;">Amount Paid</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashTable">
+                        </tbody>
+                </table>
+            </div>
+
+            <button onclick="logout()" style="margin-top: 30px; max-width: 200px; display: block; margin-left: auto; margin-right: auto;">
+                EXIT PORTAL
+            </button>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="universalPopup">
+        <div class="popup-box">
+            <h3 id="popupTitle" style="font-family: 'Orbitron' !important;">Health Alert</h3>
+            <p id="popupMsg"></p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() { 
+            const user = JSON.parse(sessionStorage.getItem('galaxy_current_user'));
+            if(!user || user.role !== 'patient') {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('welcomeName').innerText = "Patient: " + user.name;
+                renderDashTable(); 
+            }
+        };
+    </script>
+</body>
+</html>

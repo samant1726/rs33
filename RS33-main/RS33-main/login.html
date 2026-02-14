@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Med | Secure Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="justify-content: flex-start; padding-top: 100px;">
+        <div class="card" style="max-width: 420px; text-align: center;">
+            <header style="background: none; border: none; padding: 0; margin-bottom: 30px;">
+                <h1 style="color: #0072ff; font-size: 1.8rem;">GALAXY LOGIN</h1>
+                <h2 style="color: #8898aa; font-size: 0.7rem;">Accessing Medical Secure Core</h2>
+            </header>
+
+            <select id="loginRole">
+                <option value="patient">Patient Portal</option>
+                <option value="doctor">Doctor Portal</option>
+                <option value="admin">Administrator</option>
+            </select>
+            
+            <input type="text" id="loginUser" placeholder="Username">
+            
+            <div class="pass-container">
+                <input type="password" id="loginPass" placeholder="Password">
+                <button type="button" class="toggle-pass" onclick="togglePassword()">SHOW</button>
+            </div>
+
+            <button onclick="loginSystem()">ENTER PORTAL</button>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="universalPopup">
+        <div class="popup-box">
+            <h3 id="popupTitle">Access Alert</h3>
+            <p id="popupMsg"></p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function togglePassword() {
+            const p = document.getElementById('loginPass');
+            p.type = p.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+</html>

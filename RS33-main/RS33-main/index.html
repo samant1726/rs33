@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Med | Admin Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="script.js"></script>
+    <script>window.onload = function() { checkAuth('admin'); };</script>
+    
+    <header>
+        <h1>HOSPITAL MANAGEMENT SYSTEM</h1>
+        <h2>Admin Control Center</h2>
+    </header>
+    
+    <nav>
+        <a href="patients.html">PATIENTS</a>
+        <a href="doctors.html">DOCTORS</a>
+        <a href="appointments.html">APPOINTMENTS</a>
+        <a href="billing.html">BILLING</a>
+        <a href="#" onclick="logout()" class="logout-link">LOGOUT</a>
+    </nav>
+
+    <div class="container" style="justify-content: flex-start; padding-top: 60px;">
+        <div class="card welcome-card">
+            <h3>System Management</h3>
+            <p>Welcome, Authorized Administrator. Access hospital registries, schedule medical staff, and monitor billing transactions using the navigation above.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Med | Appointments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="script.js"></script>
+    <script>window.onload = function() { checkAuth('admin'); loadDropdowns(); renderTable('appointment'); };</script>
+
+    <header><h1>ADMINISTRATION</h1><h2>Appointments</h2></header>
+    <nav><a href="index.html">BACK TO DASHBOARD</a></nav>
+
+    <div class="container" style="justify-content: flex-start; padding-top: 40px;">
+        <div class="card">
+    <h3>Book Appointment</h3>
+    <select id="aptPatient"></select>
+    <select id="aptDoctor"></select>
+    
+    <input type="date" id="aptDate">
+    <button onclick="bookAppointment()">Confirm Booking</button>
+</div>
+        <div class="card">
+            <h3>Master Schedule</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Action</th></tr></thead>
+                    <tbody id="aptBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="universalPopup">
+        <div class="popup-box"><h3 id="popupTitle"></h3><p id="popupMsg"></p><button onclick="closePopup()">OK</button></div>
+    </div>
+</body>
+</html>

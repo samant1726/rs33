@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Med | Doctors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="script.js"></script>
+    <script>window.onload = function() { checkAuth('admin'); renderTable('doctor'); };</script>
+    
+    <header>
+        <h1>GALAXY MEDICAL</h1>
+        <h2>Doctor Registry</h2>
+    </header>
+    <nav><a href="index.html">BACK TO DASHBOARD</a></nav>
+
+    <div class="container" style="justify-content: flex-start; padding-top: 40px;">
+        <div class="card">
+            <h3>Add New Doctor</h3>
+            <input type="text" id="dname" placeholder="Dr. Name (No Numbers)">
+            <input type="text" id="dspec" placeholder="Specialization (No Numbers)">
+            <input type="number" id="dcontact" placeholder="Contact (Exactly 10 Digits)">
+            <button onclick="addDoctor()">Register Doctor</button>
+        </div>
+        <div class="card">
+            <h3>Doctor List</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Name</th><th>Spec</th><th>Contact</th><th>Action</th></tr></thead>
+                    <tbody id="doctorBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="popup-overlay" id="universalPopup">
+        <div class="popup-box"><h3 id="popupTitle"></h3><p id="popupMsg"></p><button onclick="closePopup()">OK</button></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Med | Patients</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="script.js"></script>
+    <header>
+        <h1>GALAXY ADMIN</h1>
+        <h2>Patient Registry</h2>
+    </header>
+    
+    <nav>
+        <a href="index.html">BACK TO DASHBOARD</a>
+    </nav>
+    
+    <div class="container">
+        <div class="card">
+            <h3>Register New Patient</h3>
+            <form id="patientForm" onsubmit="event.preventDefault(); registerPatient()">
+                <input type="text" id="pname" placeholder="Full Name (No Numbers)" required>
+                <input type="number" id="page" placeholder="Age" required>
+                <input type="number" id="pcontact" placeholder="Contact (Exactly 10 Digits)" required>
+                <button type="submit">Add Patient</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Patient Database</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Contact</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="universalPopup">
+        <div class="popup-box">
+            <h3 id="popupTitle">Notification</h3>
+            <p id="popupMsg"></p>
+            <button onclick="closePopup()">ACKNOWLEDGE</button>
+        </div>
+    </div>
+</body>
+</html>

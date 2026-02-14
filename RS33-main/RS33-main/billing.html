@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Med | Billing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="script.js"></script>
+    <header><h1>GALAXY BILLING</h1><h2>Financial Management</h2></header>
+    <nav><a href="index.html">BACK TO DASHBOARD</a></nav>
+
+    <div class="container" style="justify-content: flex-start; padding-top: 40px;">
+        <div class="card">
+            <h3>Generate New Bill</h3>
+            <form onsubmit="event.preventDefault(); generateBill()">
+                <select id="aptPatient" required></select>
+                <select id="aptDoctor" required></select>
+                <input type="date" id="aptDate" required>
+                <input type="number" id="aptAmount" placeholder="Amount (₹)" required>
+                <button type="submit">Generate Bill</button>
+            </form>
+        </div>
+
+        <div class="card">
+    <h3>Master Billing Registry</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Total (₹)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tableBody"></tbody> </table>
+    </div>
+</div>
+
+    <div class="popup-overlay" id="universalPopup">
+        <div class="popup-box"><h3 id="popupTitle">Notification</h3><p id="popupMsg"></p><button onclick="closePopup()">OK</button></div>
+    </div>
+</body>
+</html>
